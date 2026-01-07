@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>সংখ্যাতত্ত্ব - Numerology Master Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        :root {
+            --bg: #dadada;
+            --card: #ffffff;
+            --text: #1e293b;
+            --accent: #6366f1;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        .dark {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --text: #f1f5f9;
+            --accent: #818cf8;
+            --shadow: rgba(0, 0, 0, 0.4);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Hind Siliguri', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            transition: 0.3s;
+            padding: 20px;
+        }
+
+        .back-nav { position: absolute; top: 20px; left: 20px; }
+        .back-link { text-decoration: none; color: var(--accent); font-weight: bold; display: flex; align-items: center; gap: 5px; }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: var(--card);
+            padding: 30px;
+            border-radius: 40px;
+            box-shadow: 20px 20px 60px var(--shadow);
+            text-align: center;
+        }
+
+        /* Advanced Input Box */
+        .input-group { margin-bottom: 20px; text-align: left; }
+        .input-box {
+            background: rgba(128, 128, 128, 0.05);
+            padding: 12px 15px;
+            border-radius: 15px;
+            border: 2px solid transparent;
+            transition: 0.3s;
+        }
+        .input-box:focus-within { border-color: var(--accent); background: rgba(99, 102, 241, 0.05); }
+        
+        label { display: block; font-size: 0.85rem; font-weight: bold; color: var(--accent); margin-bottom: 5px; }
+        input { width: 100%; background: transparent; border: none; color: var(--text); font-family: inherit; font-size: 1rem; outline: none; }
+
+        /* Lo Shu Grid */
+        .grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+            width: 160px; margin: 20px auto;
+        }
+        .grid-cell {
+            width: 50px; height: 50px; background: var(--accent); color: white;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.3rem; font-weight: bold; border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .empty-cell { background: rgba(128,128,128,0.1) !important; color: transparent !important; }
+
+        /* Zodiac Preview */
+        #zodiac-info {
+            display: none; margin: 15px 0; padding: 15px; border-radius: 20px;
+            background: rgba(99, 102, 241, 0.08); border: 1px dashed var(--accent);
+        }
+
+        /* Stats Cards */
+        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; text-align: left; }
+        .stat-card { background: rgba(128,128,128,0.05); padding: 12px; border-radius: 15px; border-bottom: 3px solid var(--accent); }
+        .stat-label { font-size: 0.7rem; opacity: 0.7; text-transform: uppercase; }
+        .stat-val { font-size: 1rem; font-weight: bold; color: var(--accent); display: block; }
+
+        .btn-main { width: 100%; padding: 16px; background: var(--accent); color: white; border: none; border-radius: 20px; font-weight: bold; cursor: pointer; font-size: 1.1rem; margin-top: 10px; transition: 0.3s; }
+        .btn-main:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3); }
+        
+        .download-btn { background: #10b981; margin-top: 15px; font-size: 0.9rem; }
+
+        #result-area { display: none; margin-top: 25px; animation: fadeIn 0.6s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .theme-btn { margin-top: 25px; background: none; border: 1px solid var(--accent); color: var(--text); padding: 8px 20px; border-radius: 50px; cursor: pointer; }
+    </style>
+</head>
+<body class="dark">
+
+    <div class="back-nav">
+        <a href="index.html" class="back-link">← ফিরে যান</a>
+    </div>
+
+    <div class="container" id="capture">
+        <h2 style="margin:0 0 5px 0;">নিউমেরোলজি মাস্টার</h2>
+        <p style="font-size: 0.85rem; opacity: 0.7; margin-bottom: 25px;">নাম ও জন্মতারিখের গোপন শক্তি জানুন</p>
+
+        <div class="input-group">
+            <div class="input-box">
+                <label>সম্পূর্ণ ইংরেজি নাম</label>
+                <input type="text" id="userName" placeholder="enter full name">
+            </div>
+        </div>
+
+        <div class="input-group">
+            <div class="input-box">
+                <label>জন্ম তারিখ</label>
+                <input type="date" id="dob" onchange="updateZodiac()">
+            </div>
+        </div>
+
+        <div id="zodiac-info">
+            <div style="display: flex; align-items: center; justify-content: center; gap: 15px;">
+                <span id="z-icon" style="font-size: 2rem;"></span>
+                <div style="text-align: left;">
+                    <strong id="z-name" style="color: var(--accent);"></strong>
+                    <div id="z-element" style="font-size: 0.8rem; opacity: 0.8;"></div>
+                </div>
+            </div>
+        </div>
+
+        <button class="btn-main" onclick="calculateAll()">ফলাফল দেখুন 🔮</button>
+
+        <div id="result-area">
+            <h4 style="margin-bottom: 10px;">লো-শু গ্রিড (Lo Shu Grid)</h4>
+            <div class="grid" id="loshu-grid"></div>
+
+            <div class="stats-grid">
+                <div class="stat-card"><span class="stat-label">লাইফ পাথ</span><span class="stat-val" id="lp-num">-</span></div>
+                <div class="stat-card"><span class="stat-label">ডেস্টিনি</span><span class="stat-val" id="ds-num">-</span></div>
+                <div class="stat-card"><span class="stat-label">সোল আর্জ</span><span class="stat-val" id="su-num">-</span></div>
+                <div class="stat-card"><span class="stat-label">শুভ রঙ ও বার</span><span class="stat-val" id="lucky-info">-</span></div>
+            </div>
+
+            <div style="margin-top:20px; padding:15px; background:rgba(128,128,128,0.05); border-radius:15px; font-size:0.9rem;">
+                <strong id="forecast-title" style="color:var(--accent)">পূর্বাভাস ২০২৬:</strong>
+                <p id="forecast-desc" style="margin:5px 0 0 0;"></p>
+            </div>
+        </div>
+    </div>
+
+    <button class="btn-main download-btn" style="max-width:300px" onclick="downloadImage()">ফলাফল কার্ড সেভ করুন 📥</button>
+    <button class="theme-btn" onclick="document.body.classList.toggle('dark')">🌓 মোড পরিবর্তন</button>
+
+<script>
+    const pythagoreanMap = {
+        a:1, b:2, c:3, d:4, e:5, f:6, g:7, h:8, i:9,
+        j:1, k:2, l:3, m:4, n:5, o:6, p:7, q:8, r:9,
+        s:1, t:2, u:3, v:4, w:5, x:6, y:7, z:8
+    };
+
+    function getReduced(num) {
+        if (num === 11 || num === 22 || num === 33) return num;
+        while (num > 9) {
+            num = num.toString().split('').reduce((a, b) => parseInt(a) + parseInt(b), 0);
+        }
+        return num;
+    }
+
+    function updateZodiac() {
+        const dateVal = document.getElementById('dob').value;
+        if (!dateVal) return;
+        const date = new Date(dateVal);
+        const d = date.getDate(), m = date.getMonth() + 1;
+        let z = "", i = "", e = "";
+
+        if ((m==3 && d>=21)||(m==4 && d<=19)) { z="মেষ (Aries)"; i="♈"; e="আগুন"; }
+        else if ((m==4 && d>=20)||(m==5 && d<=20)) { z="বৃষ (Taurus)"; i="♉"; e="মাটি"; }
+        else if ((m==5 && d>=21)||(m==6 && d<=20)) { z="মিথুন (Gemini)"; i="♊"; e="বাতাস"; }
+        else if ((m==6 && d>=21)||(m==7 && d<=22)) { z="কর্কট (Cancer)"; i="♋"; e="জল"; }
+        else if ((m==7 && d>=23)||(m==8 && d<=22)) { z="সিংহ (Leo)"; i="♌"; e="আগুন"; }
+        else if ((m==8 && d>=23)||(m==9 && d<=22)) { z="কন্যা (Virgo)"; i="♍"; e="মাটি"; }
+        else if ((m==9 && d>=23)||(m==10 && d<=22)) { z="তুলা (Libra)"; i="♎"; e="বাতাস"; }
+        else if ((m==10 && d>=23)||(m==11 && d<=21)) { z="বৃশ্চিক (Scorpio)"; i="♏"; e="জল"; }
+        else if ((m==11 && d>=22)||(m==12 && d<=21)) { z="ধনু (Sagittarius)"; i="♐"; e="আগুন"; }
+        else if ((m==12 && d>=22)||(m==1 && d<=19)) { z="মকর (Capricorn)"; i="♑"; e="মাটি"; }
+        else if ((m==1 && d>=20)||(m==2 && d<=18)) { z="কুম্ভ (Aquarius)"; i="♒"; e="বাতাস"; }
+        else { z="মীন (Pisces)"; i="♓"; e="জল"; }
+
+        document.getElementById('zodiac-info').style.display = 'block';
+        document.getElementById('z-icon').innerText = i;
+        document.getElementById('z-name').innerText = z;
+        document.getElementById('z-element').innerText = "তত্ত্ব: " + e;
+    }
+
+    function calculateAll() {
+        const name = document.getElementById('userName').value.toLowerCase().replace(/[^a-z]/g, '');
+        const dobVal = document.getElementById('dob').value;
+        if(!name || !dobVal) return alert("দয়া করে নাম এবং তারিখ দিন");
+
+        const dobParts = dobVal.split('-'); 
+        
+        // 1. Life Path & Lucky Info
+        let lp = getReduced(getReduced(parseInt(dobParts[0])) + getReduced(parseInt(dobParts[1])) + getReduced(parseInt(dobParts[2])));
+        const luckyData = {
+            1: "লাল, রবিবার", 2: "সাদা, সোমবার", 3: "হলুদ, বৃহস্পতিবার", 4: "নীল, শনিবার",
+            5: "সবুজ, বুধবার", 6: "সাদা, শুক্রবার", 7: "বেগুনি, সোমবার", 8: "কালো, শনিবার", 9: "লাল, মঙ্গলবার"
+        };
+        document.getElementById('lp-num').innerText = lp;
+        document.getElementById('lucky-info').innerText = luckyData[lp] || "-";
+
+        // 2. Lo Shu Grid
+        const digits = dobVal.replace(/-/g, '').split('');
+        const loShuOrder = [4, 9, 2, 3, 5, 7, 8, 1, 6];
+        const gridDiv = document.getElementById('loshu-grid');
+        gridDiv.innerHTML = '';
+        loShuOrder.forEach(num => {
+            const count = digits.filter(d => d == num).length;
+            const cell = document.createElement('div');
+            cell.className = count > 0 ? 'grid-cell' : 'grid-cell empty-cell';
+            cell.innerText = count > 0 ? num : '';
+            gridDiv.appendChild(cell);
+        });
+
+        // 3. Destiny & Soul Urge
+        let exp = 0, su = 0;
+        const vowels = 'aeiou';
+        for(let char of name) {
+            let v = pythagoreanMap[char] || 0;
+            exp += v;
+            if(vowels.includes(char)) su += v;
+        }
+        document.getElementById('ds-num').innerText = getReduced(exp);
+        document.getElementById('su-num').innerText = getReduced(su);
+
+        // 4. 2026 Forecast
+        let py = getReduced(getReduced(parseInt(dobParts[2])) + getReduced(parseInt(dobParts[1])) + 2026);
+        const fcs = { 1: "নতুন শুরু", 2: "ধৈর্য", 3: "সৃজনশীলতা", 4: "পরিশ্রম", 5: "পরিবর্তন", 6: "পরিবার", 7: "জ্ঞান", 8: "সাফল্য", 9: "সমাপ্তি" };
+        document.getElementById('forecast-desc').innerText = "২০২৬ আপনার জন্য " + (fcs[py] || "উন্নতি") + "র বছর হবে।";
+
+        document.getElementById('result-area').style.display = 'block';
+    }
+
+    function downloadImage() {
+        html2canvas(document.querySelector("#capture")).then(canvas => {
+            let link = document.createElement('a');
+            link.download = 'Numerology-Pro-Result.png';
+            link.href = canvas.toDataURL();
+            link.click();
+        });
+    }
+</script>
+</body>
+</html>

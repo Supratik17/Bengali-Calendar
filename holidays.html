@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ছুটির তালিকা (১৮০০ - ২২৫০)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg: #0f172a; --card: #1e293b; --accent: #6366f1; --text: #f1f5f9; }
+        body { font-family: 'Hind Siliguri', sans-serif; background: var(--bg); color: var(--text); padding: 20px; }
+        .container { max-width: 600px; margin: auto; }
+        
+        .header-box { 
+            background: var(--card); padding: 25px; border-radius: 25px; 
+            text-align: center; margin-bottom: 25px; border: 1px solid rgba(255,255,255,0.1);
+        }
+        input { 
+            width: 120px; padding: 10px; border-radius: 10px; border: 2px solid var(--accent);
+            background: #000; color: white; font-size: 1.2rem; text-align: center;
+        }
+        button { 
+            padding: 10px 20px; border-radius: 10px; border: none; 
+            background: var(--accent); color: white; font-weight: bold; cursor: pointer;
+        }
+
+        table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 15px; overflow: hidden; }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        th { background: var(--accent); color: white; }
+        tr:hover { background: rgba(255,255,255,0.03); }
+
+        .back { display: block; text-align: center; margin-top: 25px; color: #94a3b8; text-decoration: none; }
+        .holiday-tag { font-size: 0.8rem; background: rgba(99, 102, 241, 0.2); color: #818cf8; padding: 3px 8px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-box">
+        <h2>🗓️ ছুটির ক্যালকুলেটর</h2>
+        <input type="number" id="yearSelect" value="2026" min="1800" max="2250">
+        <button onclick="generateHolidays()">খুঁজুন</button>
+    </div>
+
+    <table id="holidayTable">
+        <thead>
+            <tr><th>তারিখ</th><th>দিন</th><th>উপলক্ষ</th></tr>
+        </thead>
+        <tbody id="holidayBody">
+            </tbody>
+    </table>
+
+    <a href="index.html" class="back">← ফিরে যান</a>
+</div>
+
+<script>
+    const bnDays = ["রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার"];
+    const bnMonths = ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"];
+
+    function generateHolidays() {
+        const year = parseInt(document.getElementById('yearSelect').value);
+        const body = document.getElementById('holidayBody');
+        body.innerHTML = "";
+
+        // List of Fixed National Holidays
+        const fixedHolidays = [
+            { d: 1, m: 0, n: "ইংরেজি নববর্ষ" },
+            { d: 23, m: 0, n: "নেতাজীর জন্মদিন" },
+            { d: 26, m: 0, n: "প্রজাতন্ত্র দিবস" },
+            { d: 14, m: 3, n: "আম্বেদকর জয়ন্তী" },
+            { d: 15, m: 3, n: "পহেলা বৈশাখ" },
+            { d: 1, m: 4, n: "মে দিবস" },
+            { d: 15, m: 7, n: "স্বাধীনতা দিবস" },
+            { d: 2, m: 9, n: "গান্ধী জয়ন্তী" },
+            { d: 25, m: 11, n: "বড়দিন" }
+        ];
+
+        // Calculated Lunar Estimates (Approximation Logic)
+        // Durga Puja shifts approx 11 days earlier each year, but resets
+        const pujaEst = (10 + ( (year % 19) * 11 ) ) % 30; 
+        fixedHolidays.push({ d: Math.max(1, pujaEst), m: 9, n: "দুর্গাপূজা (আনুমানিক)" });
+
+        // Sort by Month
+        fixedHolidays.sort((a, b) => a.m - b.m || a.d - b.d);
+
+        fixedHolidays.forEach(h => {
+            const dateObj = new Date(year, h.m, h.d);
+            const dayName = bnDays[dateObj.getDay()];
+            
+            const row = `<tr>
+                <td>${h.d} ${bnMonths[h.m]}</td>
+                <td>${dayName}</td>
+                <td>${h.n} ${dayName === "রবিবার" ? '<span class="holiday-tag">উইকেন্ড</span>' : ''}</td>
+            </tr>`;
+            body.innerHTML += row;
+        });
+    }
+
+    // Initial Load
+    window.onload = generateHolidays;
+</script>
+
+</body>
+</html>

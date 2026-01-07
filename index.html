@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bangla Master Panjika</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg: #f0f2f5; --card: #ffffff; --text: #1e293b; --accent: #ff4757; --secondary: #6366f1; }
+        .dark { --bg: #0f172a; --card: #1e293b; --text: #f1f5f9; --accent: #ff6b81; --secondary: #818cf8; }
+        
+        body { margin: 0; font-family: 'Hind Siliguri', sans-serif; background: var(--bg); color: var(--text); transition: 0.4s; padding-bottom: 50px; }
+        .container { max-width: 650px; margin: auto; padding: 20px; }
+        
+        /* Header & Weather Bar */
+        header { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; }
+        .weather-bar { 
+            background: var(--secondary); color: white; padding: 12px 20px; border-radius: 15px; 
+            margin-bottom: 20px; display: flex; justify-content: space-between; font-size: 0.9rem;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        /* Main Clock Card */
+        .main-card { 
+            background: var(--card); padding: 30px; border-radius: 30px; text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid rgba(128,128,128,0.1);
+        }
+        .time { font-size: 3.5rem; font-weight: 300; margin: 5px 0; letter-spacing: -2px; }
+        .date-bn { font-size: 1.4rem; color: var(--accent); font-weight: 600; }
+
+        /* World Clock Section */
+        .world-clock-box { margin-top: 25px; display: flex; gap: 10px; overflow-x: auto; padding-bottom: 10px; }
+        .city-time { 
+            min-width: 100px; background: var(--card); padding: 10px; border-radius: 15px; 
+            font-size: 0.8rem; text-align: center; border: 1px solid rgba(128,128,128,0.1);
+        }
+
+        /* Expanded Nav Grid */
+        .nav-title { margin: 25px 0 15px; font-weight: 600; font-size: 1.1rem; border-left: 4px solid var(--accent); padding-left: 10px; }
+        .nav-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+        .nav-item { 
+            background: var(--card); padding: 15px 5px; border-radius: 20px; text-decoration: none; 
+            color: var(--text); font-size: 0.85rem; font-weight: 600; text-align: center; 
+            border: 1px solid rgba(128,128,128,0.05); transition: 0.3s;
+            display: flex; flex-direction: column; align-items: center; gap: 8px;
+        }
+        .nav-item i { font-size: 1.5rem; }
+        .nav-item:hover { transform: translateY(-5px); background: var(--secondary); color: white; }
+
+        .btn-holiday { 
+            grid-column: span 3; background: var(--accent) !important; color: white !important; padding: 18px !important;
+        }
+
+        /* Weather Icon Simulation */
+        .temp-icon { font-size: 1.2rem; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div>
+            <h3 id="greeting" style="margin:0">শুভ দুপুর!</h3>
+            <p id="today-en" style="margin:0; opacity: 0.7; font-size: 0.9rem;"></p>
+        </div>
+        <button class="mode-toggle" onclick="toggleTheme()" style="background:none; border:none; font-size:1.5rem; cursor:pointer;">🌓</button>
+    </header>
+
+    <div class="weather-bar">
+        <span>📍 <span id="city">Kolkata</span>: <span id="temp">28°C</span> <span class="temp-icon">☀️</span></span>
+        <span>🌊 জোয়ার: <span id="tide">02:45 PM</span></span>
+    </div>
+
+    <main class="main-card">
+        <p class="date-bn">১৮ই পৌষ, ১৪৩২</p>
+        <h1 class="time" id="clock">00:00</h1>
+        <p style="margin:0; opacity:0.8;">আজকের বিশেষ: <span style="color:var(--accent)">উৎসব নেই</span></p>
+    </main>
+
+    <div class="world-clock-box">
+        <div class="city-time">London<br><b id="london-time">--:--</b></div>
+        <div class="city-time">New York<br><b id="ny-time">--:--</b></div>
+        <div class="city-time">Dubai<br><b id="dubai-time">--:--</b></div>
+        <div class="city-time">Tokyo<br><b id="tokyo-time">--:--</b></div>
+    </div>
+
+    <h3 class="nav-title">পরিষেবা ও ক্যালকুলেটর</h3>
+    <div class="nav-grid">
+        <a href="panjika.html" class="nav-item"><i>📅</i> পঞ্জিকা</a>
+        <a href="numerology.html" class="nav-item"><i>🔢</i> সংখ্যাতত্ত্ব</a>
+        <a href="zodiac.html" class="nav-item"><i>♈</i> রাশিফল ও তত্ত্ব</a>
+        <a href="age.html" class="nav-item"><i>🎂</i> বয়স ক্যালকুলেটর</a>
+        <a href="date-calc.html" class="nav-item"><i>📆</i> তারিখ গণনা</a>
+        <a href="eclipse.html" class="nav-item"><i>🌑</i> গ্রহণ আপডেট</a>
+        <a href="holidays.html" class="nav-item btn-holiday">সরকারি ছুটির তালিকা</a>
+    </div>
+</div>
+
+<script>
+    function updateTimes() {
+    const now = new Date();
+    
+    // 1. Local Digital Clock (Bengali Digits)
+    document.getElementById('clock').innerText = now.toLocaleTimeString('bn-BD', { 
+        hour: '2-digit', 
+        minute: '2-digit',
+        second: '2-digit' // Added seconds for "Live" feel
+    });
+
+    // 2. English Date Header
+    document.getElementById('today-en').innerText = now.toLocaleDateString('en-GB', { 
+        day: 'numeric', month: 'long', year: 'numeric' 
+    });
+
+    // 3. TRADITIONAL BENGALI DATE (Bongabdo)
+    document.querySelector('.date-bn').innerText = getBengaliCalendarDate(now);
+
+    // 4. World Clocks
+    const options = { hour: '2-digit', minute: '2-digit', hour12: false };
+    document.getElementById('london-time').innerText = new Intl.DateTimeFormat('en-GB', { ...options, timeZone: 'Europe/London' }).format(now);
+    document.getElementById('ny-time').innerText = new Intl.DateTimeFormat('en-GB', { ...options, timeZone: 'America/New_York' }).format(now);
+    document.getElementById('dubai-time').innerText = new Intl.DateTimeFormat('en-GB', { ...options, timeZone: 'Asia/Dubai' }).format(now);
+    document.getElementById('tokyo-time').innerText = new Intl.DateTimeFormat('en-GB', { ...options, timeZone: 'Asia/Tokyo' }).format(now);
+    
+    // 5. Dynamic Greeting
+    const hour = now.getHours();
+    let greet = "শুভ রাত্রি";
+    if (hour < 12) greet = "শুভ সকাল";
+    else if (hour < 16) greet = "শুভ দুপুর";
+    else if (hour < 20) greet = "শুভ সন্ধ্যা";
+    document.getElementById('greeting').innerText = greet + "!";
+}
+
+// Function to calculate Bengali Calendar Date (Simplified Bangla Academy Version)
+function getBengaliCalendarDate(date) {
+    const day = date.getDate();
+    const month = date.getMonth(); // 0-11
+    const year = date.getFullYear();
+
+    let bnDay, bnMonth, bnYear;
+
+    // Bengali Month names
+    const months = ["বৈশাখ", "জ্যৈষ্ঠ", "আষাঢ়", "শ্রাবণ", "ভাদ্র", "আশ্বিন", "কার্তিক", "অগ্রহায়ণ", "পৌষ", "মাঘ", "ফাল্গুন", "চৈত্র"];
+    
+    // Calculate Bengali Year (Approximate)
+    bnYear = (month < 3 || (month === 3 && day < 14)) ? year - 594 : year - 593;
+
+    // Simplified Month Mapping (Starting from April 14th)
+    const monthMap = [
+        { m: 3, d: 14, name: months[0] }, // Baishakh (April)
+        { m: 4, d: 15, name: months[1] }, // Jaistha (May)
+        { m: 5, d: 15, name: months[2] }, // Ashar (June)
+        { m: 6, d: 16, name: months[3] }, // Srabon (July)
+        { m: 7, d: 16, name: months[4] }, // Bhadra (Aug)
+        { m: 8, d: 16, name: months[5] }, // Ashwin (Sep)
+        { m: 9, d: 16, name: months[6] }, // Kartik (Oct)
+        { m: 10, d: 15, name: months[7] }, // Agrahayan (Nov)
+        { m: 11, d: 15, name: months[8] }, // Poush (Dec)
+        { m: 0, d: 14, name: months[9] }, // Magh (Jan)
+        { m: 1, d: 13, name: months[10] }, // Falgun (Feb)
+        { m: 2, d: 14, name: months[11] }  // Chaitra (Mar)
+    ];
+
+    let currentBnMonth = "";
+    let bnDate = 0;
+
+    for (let i = 0; i < monthMap.length; i++) {
+        const current = monthMap[i];
+        const next = monthMap[(i + 1) % 12];
+        
+        if ((month === current.m && day >= current.d) || (month === next.m && day < next.d)) {
+            currentBnMonth = current.name;
+            // Rough day calculation
+            bnDate = (month === current.m) ? (day - current.d + 1) : (30 + day - current.d + 1);
+            break;
+        }
+    }
+
+    // Convert to Bengali Digits
+    const convert = (n) => n.toLocaleString('bn-BD', {useGrouping:false});
+    return `${convert(bnDate)}ই ${currentBnMonth}, ${convert(bnYear)}`;
+}
+
+function toggleTheme() {
+    document.body.classList.toggle('dark');
+    localStorage.setItem('mode', document.body.classList.contains('dark') ? 'dark' : 'light');
+}
+
+setInterval(updateTimes, 1000);
+updateTimes();
+
+if(localStorage.getItem('mode') === 'dark') document.body.classList.add('dark');
+</script>
+
+</body>
+</html>

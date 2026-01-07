@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="bn">
+<style>
+    /* Main Clock Card */
+        .main-card { 
+            background: var(--card); padding: 30px; border-radius: 30px; text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid rgba(128,128,128,0.1);}
+</style>
+<body class="dark" style="text-align:center; font-family:sans-serif; background:#1b2d57; color:white; padding:50px;">
+    <h3>📆 তারিখ ব্যবধান</h3>
+    <div class="main-card">
+    <input type="date" id="d1"> <br><br>
+    <input type="date" id="d2"> <br><br>
+    <button onclick="diff()" style="padding:10px 20px;">ব্যবধান দেখুন</button>
+    <h2 id="out"></h2>
+    </div>
+    <script>
+        function diff() {
+            const date1 = new Date(document.getElementById('d1').value);
+            const date2 = new Date(document.getElementById('d2').value);
+            const diffTime = Math.abs(date2 - date1);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)); 
+            document.getElementById('out').innerText = diffDays + " দিন";
+        }
+    </script>
+    <br><a href="index.html" style="color:lightblue;">ফিরে যান</a>
+</body>
+</html>

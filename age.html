@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>বয়স ক্যালকুলেটর</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg: #f0f2f5; --card: #ffffff; --text: #1e293b; --accent: #10b981; }
+        .dark { --bg: #0f172a; --card: #1e293b; --text: #f1f5f9; --accent: #34d399; }
+        body { font-family: 'Hind Siliguri', sans-serif; background: var(--bg); color: var(--text); padding: 20px; text-align: center; }
+        .box { background: var(--card); padding: 30px; border-radius: 25px; max-width: 400px; margin: auto; }
+        input { width: 90%; padding: 12px; margin: 15px 0; border-radius: 10px; border: 1px solid #ccc; }
+        .res { font-size: 1.2rem; font-weight: bold; color: var(--accent); margin-top: 20px; }
+        button { background: var(--accent); color: white; border: none; padding: 12px 25px; border-radius: 10px; cursor: pointer; }
+    </style>
+</head>
+<body class="dark">
+    <div class="box">
+        <h3>🎂 বয়স ক্যালকুলেটর</h3>
+        <input type="date" id="birthDate">
+        <button onclick="calcAge()">হিসাব করুন</button>
+        <div id="ageResult" class="res"></div>
+        <br><a href="index.html" style="color:gray; text-decoration:none;">ফিরে যান</a>
+    </div>
+
+    <script>
+        function calcAge() {
+            const birth = new Date(document.getElementById('birthDate').value);
+            const now = new Date();
+            let years = now.getFullYear() - birth.getFullYear();
+            let months = now.getMonth() - birth.getMonth();
+            let days = now.getDate() - birth.getDate();
+            if (days < 0) { months--; days += 30; }
+            if (months < 0) { years--; months += 12; }
+            document.getElementById('ageResult').innerText = `${years} বছর, ${months} মাস, ${days} দিন`;
+        }
+    </script>
+</body>
+</html>
